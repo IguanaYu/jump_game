@@ -1,0 +1,49 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+UserSettings/
+UnityPackageManager/
+
+# Burst/IL2CPP/Cache
+[Bb]urstCache/
+[Aa]rtifacts/
+*.rsp
+
+# IDE
+.vs/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Crash/Reports
+*.stacktrace
+
+# TextMeshPro
+[Tt]extMesh Pro/*/Resources/Font_Asset_Creation_Settings.json
+
+# Addressables cache
+[Aa]ddressable[Aa]ssets[Dd]ata/*/*.bin*
+[Aa]ddressable[Aa]ssets[Dd]ata/*/link.xml
+
+# Rider plugin
+*.sln
+*.csproj
+*.unityproj
+*.pidb
+*.user
+*.booproj
+*.svd
+*.pdb
+*.mdb
+
+# Builds outputs (可自定义你的打包目录名)
+Release/
+Dist/
