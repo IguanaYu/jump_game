@@ -131,7 +131,6 @@ GameObject:
   - component: {fileID: 8374375460635889641}
   - component: {fileID: 4920410926842624853}
   - component: {fileID: 6845015122580119477}
-  - component: {fileID: 4387684920156784211}
   m_Layer: 10
   m_Name: enemy
   m_TagString: enemy
@@ -318,22 +317,6 @@ MonoBehaviour:
   bossHealth: {fileID: 5609061020026682579}
   fillTransform: {fileID: 4834705350830285206}
   initialScale: {x: 1, y: 1, z: 1}
---- !u!114 &4387684920156784211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4135387441026446563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2936afff596b42b8b6cdc9400f93075d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  config: {fileID: 0}
-  flowController: {fileID: 0}
-  bossHealth: {fileID: 0}
-  autoDetectBossHealth: 1
 --- !u!1 &5565077661018965203
 GameObject:
   m_ObjectHideFlags: 0

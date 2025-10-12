@@ -15,5 +15,6 @@ MonoBehaviour:
   enableTimeTriggers: 1
   enableHpTriggers: 1
   fireOnce: 1
-  timeMilestonesSeconds: 
-  hpThresholds: []
+  timeMilestonesSeconds: 1e000000
+  hpThresholds:
+  - 0.5

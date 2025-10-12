@@ -208,11 +208,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -256,8 +256,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4135387441026446563, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_Name
-      value: enemy (1)
+      value: boss
       objectReference: {fileID: 0}
+    - target: {fileID: 4387684920156784211, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
+      propertyPath: bossHealth
+      value: 
+      objectReference: {fileID: 609488337}
+    - target: {fileID: 4387684920156784211, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
+      propertyPath: flowController
+      value: 
+      objectReference: {fileID: 1900000002}
     - target: {fileID: 6451265303761977698, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -596,6 +604,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   target: {fileID: 1937768506}
   smoothTime: 0.15
+--- !u!114 &609488337 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5609061020026682579, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
+  m_PrefabInstance: {fileID: 276159363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2cec15e421656cf46b298772cc6000e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &940523431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,7 +1180,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc944d3d58d646faaf75b138c5baebcf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  config: {fileID: 11400000, guid: c8dbdf375dd24dd4988ad280123b6991, type: 2}
+  config: {fileID: 11400000, guid: 1e6dad5c91260104395d7dfddce74119, type: 2}
   autoStartOnEnable: 1
 --- !u!114 &1900000003
 MonoBehaviour:
@@ -1275,6 +1294,10 @@ PrefabInstance:
     - target: {fileID: 4135387441026446563, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_Name
       value: enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 4387684920156784211, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4834705350830285206, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalScale.x
@@ -1436,10 +1459,10 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 940523433}
-  - {fileID: 4356825423217716779}
   - {fileID: 1550532106}
   - {fileID: 1417393089}
   - {fileID: 1370915369}
   - {fileID: 8122396008221120415}
   - {fileID: 276159363}
+  - {fileID: 4356825423217716779}
   - {fileID: 1900000001}
