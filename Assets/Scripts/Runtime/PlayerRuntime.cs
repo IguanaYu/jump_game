@@ -8,6 +8,7 @@ public class PlayerRuntime : MonoBehaviour
 {
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private DamageableHealth damageableHealth;
+    [SerializeField] private GameFlowLiteController flowController;
 
     public event Action<int> HealthChanged;
 
@@ -18,6 +19,10 @@ public class PlayerRuntime : MonoBehaviour
     private void Reset()
     {
         damageableHealth = GetComponent<DamageableHealth>();
+        if (flowController == null)
+        {
+            flowController = FindObjectOfType<GameFlowLiteController>();
+        }
     }
 
     private void Awake()
@@ -25,6 +30,11 @@ public class PlayerRuntime : MonoBehaviour
         if (damageableHealth == null)
         {
             damageableHealth = GetComponent<DamageableHealth>();
+        }
+
+        if (flowController == null)
+        {
+            flowController = FindObjectOfType<GameFlowLiteController>();
         }
 
         if (playerStats != null && damageableHealth != null)
@@ -88,5 +98,6 @@ public class PlayerRuntime : MonoBehaviour
 
     private void HandleDeath()
     {
+        flowController?.EndWithLose();
     }
 }
