@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017e5d6c8b994f289d490c0bc77c1a0c, type: 3}
+  m_Name: BB_Basic
+  m_EditorClassIdentifier: 
+  defaultValues:
+  - key: distToPlayer
+    kind: 0
+    floatValue: 999
+    intValue: 0
+    boolValue: 0
+    stringValue: 
+    enumType: 
+    enumValue: 
+    objectValue: {fileID: 0}
+  - key: hpPercent
+    kind: 0
+    floatValue: 1
+    intValue: 0
+    boolValue: 0
+    stringValue: 
+    enumType: 
+    enumValue: 
+    objectValue: {fileID: 0}
+  - key: timeSinceLastShot
+    kind: 0
+    floatValue: 0.6
+    intValue: 0
+    boolValue: 0
+    stringValue: 
+    enumType: 
+    enumValue: 
+    objectValue: {fileID: 0}
+  - key: currentAction
+    kind: 4
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    stringValue: 
+    enumType: AI.Core.BossActionId, Assembly-CSharp
+    enumValue: None
+    objectValue: {fileID: 0}
+  snapshot: Empty
+  debugEntries: []

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2567941a2c3ca9499c5634a78295520, type: 3}
+  m_Name: "boss\u5B50\u5F39"
+  m_EditorClassIdentifier: 
+  lifeSeconds: 3
+  baseDamage: 1
+  gravityScale: 0
+  radius: 0.1
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 512
+  hitVFX: {fileID: 0}
+  speedVariance: 0

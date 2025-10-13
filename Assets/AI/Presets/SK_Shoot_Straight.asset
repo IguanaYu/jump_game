@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d18b73bfb884d11a7d5adbc9c7b02b6, type: 3}
+  m_Name: SK_Shoot_Straight
+  m_EditorClassIdentifier: 
+  range: 10
+  cooldown: 0.6
+  projectilePrefab: {fileID: 311083333292208927, guid: c823800ac061dcc4088fa4c6cf28c1e2, type: 3}
+  projectileSpeed: 12
+  spawnOffset: {x: 0, y: 0}
