@@ -11,7 +11,10 @@ namespace AI.Core
         Patrol = 1,
         Shoot = 2,
         Flee = 3,
-        PhaseChange = 4
+        PhaseChange = 4,
+        Phase1Burst = 5,
+        Phase1TopDown = 6,
+        Phase2Combined = 7
     }
 
     /// <summary>

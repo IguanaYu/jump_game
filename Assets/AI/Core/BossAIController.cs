@@ -158,6 +158,26 @@ namespace AI.Core
                 runtimeBlackboard.Set(BlackboardKeys.TimeSinceLastShot, 999f);
             }
 
+            if (!runtimeBlackboard.HasKey(BlackboardKeys.SkillStates))
+            {
+                runtimeBlackboard.Set(BlackboardKeys.SkillStates, new Dictionary<string, SkillRuntimeState>());
+            }
+
+            if (!runtimeBlackboard.HasKey(BlackboardKeys.AnySkillActive))
+            {
+                runtimeBlackboard.Set(BlackboardKeys.AnySkillActive, false);
+            }
+
+            if (!runtimeBlackboard.HasKey(BlackboardKeys.Phase))
+            {
+                runtimeBlackboard.Set(BlackboardKeys.Phase, 1);
+            }
+
+            if (!runtimeBlackboard.HasKey(BlackboardKeys.PhaseShiftReady))
+            {
+                runtimeBlackboard.Set(BlackboardKeys.PhaseShiftReady, false);
+            }
+
             runtimeBlackboard.Set(BlackboardKeys.CurrentAction, BossActionId.None);
         }
 

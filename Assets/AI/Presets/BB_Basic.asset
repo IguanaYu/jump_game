@@ -31,23 +31,41 @@ MonoBehaviour:
     enumType: 
     enumValue: 
     objectValue: {fileID: 0}
-  - key: timeSinceLastShot
-    kind: 0
-    floatValue: 0.6
-    intValue: 0
-    boolValue: 0
-    stringValue: 
-    enumType: 
-    enumValue: 
-    objectValue: {fileID: 0}
   - key: currentAction
     kind: 4
     floatValue: 0
     intValue: 0
     boolValue: 0
-    stringValue: 
+    stringValue:
     enumType: AI.Core.BossActionId, Assembly-CSharp
     enumValue: None
+    objectValue: {fileID: 0}
+  - key: phase
+    kind: 1
+    floatValue: 0
+    intValue: 1
+    boolValue: 0
+    stringValue:
+    enumType:
+    enumValue:
+    objectValue: {fileID: 0}
+  - key: phaseShiftReady
+    kind: 2
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    stringValue:
+    enumType:
+    enumValue:
+    objectValue: {fileID: 0}
+  - key: anySkillActive
+    kind: 2
+    floatValue: 0
+    intValue: 0
+    boolValue: 0
+    stringValue:
+    enumType:
+    enumValue:
     objectValue: {fileID: 0}
   snapshot: Empty
   debugEntries: []

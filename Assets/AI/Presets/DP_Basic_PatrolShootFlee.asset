@@ -16,6 +16,8 @@ MonoBehaviour:
   minActionDuration: 0.3
   enterThreshold: 0.5
   actions:
-  - {fileID: 11400000, guid: 9fefdf7920ee4f86a4b10fa0c655af4b, type: 2}
-  - {fileID: 11400000, guid: 5d3db0f4b4a040b083bf52e2b7a42552, type: 2}
-  - {fileID: 11400000, guid: 6c01d5913ec540b38216b13bf0266dc9, type: 2}
+  - {fileID: 11400000, guid: d83eb975a7a9492fadd6077c3faacf78, type: 2}
+  - {fileID: 11400000, guid: 84795cd8caca42eeac922e9e919a903c, type: 2}
+  - {fileID: 11400000, guid: 9a76785820ce4e8892299d0ce0209f54, type: 2}
+  - {fileID: 11400000, guid: af3c6d51b58d43d4b8fc8f353ec05afe, type: 2}
+  - {fileID: 11400000, guid: 5e4b3c3e929c401181cb5541c0f3a18c, type: 2}

@@ -16,10 +16,13 @@ namespace AI.Perception
         [SerializeField] private LayerMask playerMask = -1;
         [Tooltip("Radius used for optional player auto-acquire. Set to zero to disable.")]
         [SerializeField, Min(0f)] private float autoAcquireRadius = 30f;
+        [Tooltip("HP ratio threshold that triggers phase two behaviour.")]
+        [SerializeField, Range(0f, 1f)] private float phaseTwoThreshold = 0.5f;
 
         public float UpdateInterval => updateInterval;
         public bool UseHorizontalDistance => useHorizontalDistance;
         public LayerMask PlayerMask => playerMask;
         public float AutoAcquireRadius => autoAcquireRadius;
+        public float PhaseTwoThreshold => phaseTwoThreshold;
     }
 }
