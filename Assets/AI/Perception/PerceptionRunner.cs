@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using AI.Core;
 using UnityEngine;
 
@@ -18,6 +19,7 @@ namespace AI.Perception
         private Transform player;
 
         private float accumulator;
+        private readonly List<string> skillKeys = new List<string>();
 
         public void Bind(Blackboard runtimeBlackboard, BossAIController owner, DamageableHealth bossHealth, Transform playerTransform)
         {
@@ -26,6 +28,7 @@ namespace AI.Perception
             health = bossHealth != null ? bossHealth : owner != null ? owner.Health : null;
             player = playerTransform != null ? playerTransform : owner != null ? owner.PlayerTarget : null;
             accumulator = 0f;
+            skillKeys.Clear();
         }
 
         private void Update()
@@ -38,8 +41,7 @@ namespace AI.Perception
             float deltaTime = Time.deltaTime;
             accumulator += deltaTime;
 
-            float elapsed = blackboard.Get(BlackboardKeys.TimeSinceLastShot, 0f) + deltaTime;
-            blackboard.Set(BlackboardKeys.TimeSinceLastShot, elapsed);
+            UpdateSkillCooldowns(deltaTime);
 
             float interval = config != null ? Mathf.Max(0.01f, config.UpdateInterval) : Time.deltaTime;
             if (accumulator < interval)
@@ -77,7 +79,61 @@ namespace AI.Perception
             {
                 float hpPercent = Mathf.Clamp01((float)targetHealth.CurrentHealth / targetHealth.MaxHealth);
                 blackboard.Set(BlackboardKeys.HpPercent, hpPercent);
+
+                int phase = Mathf.Max(1, blackboard.Get(BlackboardKeys.Phase, 1));
+                float phaseThreshold = config != null ? Mathf.Clamp01(config.PhaseTwoThreshold) : 0.5f;
+                bool phaseReady = false;
+
+                if (phase == 1 && hpPercent <= phaseThreshold)
+                {
+                    Dictionary<string, SkillRuntimeState> states = BlackboardSkillUtility.GetSkillStates(blackboard);
+                    SkillRuntimeState phaseState = BlackboardSkillUtility.GetState(states, BossSkillIds.PhaseShift);
+                    phaseReady = !phaseState.Consumed;
+                }
+
+                blackboard.Set(BlackboardKeys.PhaseShiftReady, phaseReady);
             }
+            else
+            {
+                blackboard.Set(BlackboardKeys.PhaseShiftReady, false);
+            }
+        }
+
+        private void UpdateSkillCooldowns(float deltaTime)
+        {
+            Dictionary<string, SkillRuntimeState> states = BlackboardSkillUtility.GetSkillStates(blackboard);
+            if (states.Count == 0)
+            {
+                blackboard.Set(BlackboardKeys.AnySkillActive, false);
+                return;
+            }
+
+            skillKeys.Clear();
+            foreach (string key in states.Keys)
+            {
+                skillKeys.Add(key);
+            }
+
+            bool anyActive = false;
+            for (int i = 0; i < skillKeys.Count; i++)
+            {
+                string key = skillKeys[i];
+                SkillRuntimeState state = states[key];
+
+                if (state.CooldownRemaining > 0f)
+                {
+                    state.CooldownRemaining = Mathf.Max(0f, state.CooldownRemaining - deltaTime);
+                }
+
+                if (state.IsActive)
+                {
+                    anyActive = true;
+                }
+
+                states[key] = state;
+            }
+
+            blackboard.Set(BlackboardKeys.AnySkillActive, anyActive);
         }
 
         private void TryAcquirePlayer()

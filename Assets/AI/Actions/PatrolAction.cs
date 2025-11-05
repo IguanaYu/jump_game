@@ -18,7 +18,13 @@ namespace AI.Actions
 
         public override bool Precheck(Blackboard blackboard)
         {
-            return true;
+            if (blackboard == null)
+            {
+                return false;
+            }
+
+            bool anySkillActive = blackboard.Get(BlackboardKeys.AnySkillActive, false);
+            return !anySkillActive;
         }
 
         public override float Score(Blackboard blackboard)

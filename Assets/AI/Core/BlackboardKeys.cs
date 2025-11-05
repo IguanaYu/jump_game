@@ -7,7 +7,11 @@ namespace AI.Core
     {
         public const string DistToPlayer = "distToPlayer";
         public const string HpPercent = "hpPercent";
-        public const string TimeSinceLastShot = "timeSinceLastShot";
         public const string CurrentAction = "currentAction";
+        public const string TimeSinceLastShot = "timeSinceLastShot";
+        public const string SkillStates = "skillStates";
+        public const string AnySkillActive = "anySkillActive";
+        public const string Phase = "phase";
+        public const string PhaseShiftReady = "phaseShiftReady";
     }
 }
