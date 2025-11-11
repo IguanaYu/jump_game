@@ -4,20 +4,20 @@ using UnityEngine;
 namespace AI.Skills
 {
     /// <summary>
-    /// Basic projectile shooting skill with configurable range and cooldown.
+    /// 带有可配置射程和冷却时间的基础投射物技能。
     /// </summary>
     [CreateAssetMenu(fileName = "ShootSkill", menuName = "AI/Skills/Shoot")]
     public class ShootSkill : SkillBase
     {
-        [Tooltip("Maximum distance at which the skill may fire.")]
+        [Tooltip("技能可施放的最大距离。")]
         [SerializeField, Min(0f)] private float range = 10f;
-        [Tooltip("Seconds before the skill can be used again.")]
+        [Tooltip("技能再次可用前需要的秒数。")]
         [SerializeField, Min(0f)] private float cooldown = 0.6f;
-        [Tooltip("Projectile prefab spawned when the skill executes.")]
+        [Tooltip("技能执行时生成的投射物预制体。")]
         [SerializeField] private GameObject projectilePrefab;
-        [Tooltip("Initial projectile speed if a rigidbody is present.")]
+        [Tooltip("存在刚体时投射物的初始速度。")]
         [SerializeField, Min(0f)] private float projectileSpeed = 12f;
-        [Tooltip("Local offset from the projectile spawn transform.")]
+        [Tooltip("相对于投射物生成变换的本地偏移。")]
         [SerializeField] private Vector2 spawnOffset = Vector2.zero;
 
         public float Range => range;

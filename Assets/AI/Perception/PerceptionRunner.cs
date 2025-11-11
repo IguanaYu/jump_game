@@ -4,12 +4,12 @@ using UnityEngine;
 namespace AI.Perception
 {
     /// <summary>
-    /// Samples environment data at a configurable cadence and writes results into the blackboard.
+    /// 按可配置的节奏采样环境数据，并将结果写入黑板。
     /// </summary>
     [DisallowMultipleComponent]
     public class PerceptionRunner : MonoBehaviour
     {
-        [Tooltip("Configuration asset controlling perception cadence and auto-acquire behaviour.")]
+        [Tooltip("控制感知节奏和自动获取行为的配置资源。")]
         [SerializeField] private PerceptionConfig config;
 
         private Blackboard blackboard;

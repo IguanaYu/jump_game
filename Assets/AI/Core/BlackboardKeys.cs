@@ -1,7 +1,7 @@
 namespace AI.Core
 {
     /// <summary>
-    /// Centralised string keys for AI blackboard lookups.
+    /// 用于 AI 黑板查询的集中字符串键。
     /// </summary>
     public static class BlackboardKeys
     {

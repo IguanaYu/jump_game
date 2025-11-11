@@ -5,14 +5,14 @@ using UnityEngine;
 namespace AI.Actions
 {
     /// <summary>
-    /// Shoots towards the player when within range and not on cooldown.
+    /// 在距离符合要求且冷却结束时朝玩家射击。
     /// </summary>
     [CreateAssetMenu(fileName = "ShootAction", menuName = "AI/Actions/Shoot")]
     public class ShootAction : ActionBase
     {
         private const float DefaultScore = 0.8f;
 
-        [Tooltip("Skill asset executed when the action fires.")]
+        [Tooltip("动作触发时要执行的技能资源。")]
         [SerializeField] private ShootSkill shootSkill;
 
         public ShootSkill Skill => shootSkill;

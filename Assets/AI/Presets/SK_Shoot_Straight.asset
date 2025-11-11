@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SK_Shoot_Straight
   m_EditorClassIdentifier: 
   range: 10
-  cooldown: 0.6
+  cooldown: 0.1
   projectilePrefab: {fileID: 311083333292208927, guid: c823800ac061dcc4088fa4c6cf28c1e2, type: 3}
   projectileSpeed: 12
   spawnOffset: {x: 0, y: 0}

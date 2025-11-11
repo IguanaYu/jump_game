@@ -6,13 +6,13 @@ using UnityEngine;
 namespace AI.Core
 {
     /// <summary>
-    /// Runtime blackboard that stores AI decision variables with a simple key/value API.
-    /// Values are maintained per-instance and mirrored into an inspector friendly snapshot for debugging.
+    /// 运行时黑板，使用简单的键值 API 存储 AI 决策变量。
+    /// 数值按实例维护，并镜像到便于检视器调试的快照中。
     /// </summary>
     [CreateAssetMenu(fileName = "Blackboard", menuName = "AI/Blackboard")]
     public class Blackboard : ScriptableObject
     {
-        private const string DefaultSnapshotLabel = "Empty";
+        private const string DefaultSnapshotLabel = "空";
 
         [Serializable]
         private enum ValueKind
@@ -64,7 +64,7 @@ namespace AI.Core
                                 }
                                 catch
                                 {
-                                    // ignored – fall through to string fallback
+                                    // 忽略，继续执行字符串回退。
                                 }
                             }
                         }
@@ -85,11 +85,11 @@ namespace AI.Core
             public string type;
         }
 
-        [Header("Defaults")]
+        [Header("默认值")]
         [SerializeField]
         private List<DefaultEntry> defaultValues = new List<DefaultEntry>();
 
-        [Header("Debug")]
+        [Header("调试")]
         [SerializeField, TextArea]
         private string snapshot = DefaultSnapshotLabel;
         [SerializeField]
@@ -101,7 +101,7 @@ namespace AI.Core
         private bool isInitialized;
 
         /// <summary>
-        /// Creates a runtime clone of this blackboard with copied default values.
+        /// 创建一个包含默认值拷贝的运行时黑板副本。
         /// </summary>
         public Blackboard CreateRuntimeClone()
         {
@@ -112,7 +112,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Clears and restores runtime values to defaults.
+        /// 清空运行时数值并恢复默认设置。
         /// </summary>
         public void ResetRuntime()
         {
@@ -122,8 +122,8 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Attempts to read the value associated with <paramref name="key"/>.
-        /// Returns <paramref name="defaultValue"/> when the key is missing or of a different type.
+        /// 尝试读取与 <paramref name="key"/> 关联的值。
+        /// 当键缺失或类型不匹配时返回 <paramref name="defaultValue"/>。
         /// </summary>
         public T Get<T>(string key, T defaultValue = default)
         {
@@ -142,7 +142,7 @@ namespace AI.Core
                 }
                 catch
                 {
-                    // ignored – fall through to default
+                    // 忽略，继续执行默认处理。
                 }
             }
 
@@ -150,7 +150,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Sets or replaces the value associated with <paramref name="key"/>.
+        /// 设置或替换与 <paramref name="key"/> 对应的值。
         /// </summary>
         public void Set<T>(string key, T value)
         {
@@ -160,7 +160,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Returns true if a value is present for the provided key.
+        /// 当存在指定键的值时返回 true。
         /// </summary>
         public bool HasKey(string key)
         {

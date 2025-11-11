@@ -3,7 +3,7 @@ using UnityEngine;
 namespace AI.Core
 {
     /// <summary>
-    /// Identifiers for boss actions that can be written back into the blackboard.
+    /// 可以写回黑板的 Boss 动作标识符。
     /// </summary>
     public enum BossActionId
     {
@@ -15,45 +15,45 @@ namespace AI.Core
     }
 
     /// <summary>
-    /// Base ScriptableObject for data-driven AI actions.
+    /// 面向数据驱动 AI 动作的基础 ScriptableObject。
     /// </summary>
     public abstract class ActionBase : ScriptableObject
     {
         /// <summary>
-        /// Friendly name shown in the inspector and debug readouts.
+        /// 在检视器和调试输出中显示的友好名称。
         /// </summary>
         public virtual string DisplayName => name;
 
         /// <summary>
-        /// Identifier for the action, written back to the blackboard on selection.
+        /// 动作的标识符，被选中时会写回黑板。
         /// </summary>
         public abstract BossActionId ActionId { get; }
 
         /// <summary>
-        /// Performs quick eligibility checks against the blackboard. Return false to skip this action for the current decision.
+        /// 针对黑板执行快速可用性检查。返回 false 可在当前决策中跳过该动作。
         /// </summary>
         public abstract bool Precheck(Blackboard blackboard);
 
         /// <summary>
-        /// Returns a priority score for this action once the precheck passes.
-        /// Higher scores are favoured when exceeding the decision profile threshold.
+        /// 预检通过后返回该动作的优先级分数。
+        /// 当超过决策配置阈值时，较高分数会被优先选取。
         /// </summary>
         public abstract float Score(Blackboard blackboard);
 
         /// <summary>
-        /// Executes behaviour each frame when this action is active.
+        /// 当该动作处于激活状态时，每帧执行对应行为。
         /// </summary>
         public abstract void Execute(BossAIController controller, Blackboard blackboard, float deltaTime);
 
         /// <summary>
-        /// Optional callback invoked when an action becomes the current action.
+        /// 当动作成为当前动作时调用的可选回调。
         /// </summary>
         public virtual void OnEnter(BossAIController controller, Blackboard blackboard)
         {
         }
 
         /// <summary>
-        /// Optional callback invoked when the action is replaced by another.
+        /// 当动作被其他动作替换时调用的可选回调。
         /// </summary>
         public virtual void OnExit(BossAIController controller, Blackboard blackboard)
         {

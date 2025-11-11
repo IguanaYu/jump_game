@@ -4,14 +4,14 @@ using UnityEngine;
 namespace AI.Actions
 {
     /// <summary>
-    /// Retreats from the player when HP drops below a configured threshold.
+    /// 当血量低于设定阈值时远离玩家。
     /// </summary>
     [CreateAssetMenu(fileName = "FleeAction", menuName = "AI/Actions/Flee")]
     public class FleeAction : ActionBase
     {
         private const float DefaultScore = 1f;
 
-        [Tooltip("HP ratio threshold that triggers the flee behaviour.")]
+        [Tooltip("触发逃离行为的血量比例阈值。")]
         [SerializeField, Range(0f, 1f)] private float hpThreshold = 0.3f;
 
         public override BossActionId ActionId => BossActionId.Flee;

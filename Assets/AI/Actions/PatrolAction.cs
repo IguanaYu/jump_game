@@ -4,14 +4,14 @@ using UnityEngine;
 namespace AI.Actions
 {
     /// <summary>
-    /// Slow horizontal patrol that periodically flips direction.
+    /// 缓慢的水平巡逻，会周期性地翻转方向。
     /// </summary>
     [CreateAssetMenu(fileName = "PatrolAction", menuName = "AI/Actions/Patrol")]
     public class PatrolAction : ActionBase
     {
-        [Tooltip("Priority score used during selection.")]
+        [Tooltip("用于选择时的优先级分数。")]
         [SerializeField, Range(0f, 1f)] private float score = 0.2f;
-        [Tooltip("Reset patrol direction whenever the action starts.")]
+        [Tooltip("动作开始时是否重置巡逻方向。")]
         [SerializeField] private bool resetDirectionOnEnter = false;
 
         public override BossActionId ActionId => BossActionId.Patrol;

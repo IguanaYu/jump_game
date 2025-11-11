@@ -4,26 +4,26 @@ using UnityEngine;
 namespace AI.Core
 {
     /// <summary>
-    /// Configures decision timing and ordered action priorities for a boss AI.
+    /// 配置 Boss AI 的决策节奏和动作优先级顺序。
     /// </summary>
     [CreateAssetMenu(fileName = "DecisionProfile", menuName = "AI/Decision Profile")]
     public class DecisionProfile : ScriptableObject
     {
-        [Header("Timing")]
-        [Tooltip("Interval in seconds between decision evaluations.")]
+        [Header("节奏")]
+        [Tooltip("两次决策评估之间的时间间隔（秒）。")]
         [SerializeField, Min(0.01f)]
         private float decisionInterval = 0.1f;
 
-        [Tooltip("Minimum time that must elapse before switching to a new action.")]
+        [Tooltip("切换到新动作前必须经过的最短时间。")]
         [SerializeField, Min(0f)]
         private float minActionDuration = 0.3f;
 
-        [Tooltip("Minimum score required for an action to become active.")]
+        [Tooltip("动作被激活所需的最低分数。")]
         [SerializeField, Range(0f, 1f)]
         private float enterThreshold = 0.5f;
 
-        [Header("Priorities")]
-        [Tooltip("Action assets evaluated from highest to lowest priority.")]
+        [Header("优先级")]
+        [Tooltip("按优先级从高到低评估的动作资源。")]
         [SerializeField]
         private List<ActionBase> actions = new List<ActionBase>();
 
@@ -34,12 +34,12 @@ namespace AI.Core
         public float EnterThreshold => enterThreshold;
 
         /// <summary>
-        /// Returns the configured action assets in priority order (null entries stripped).
+        /// 按优先级顺序返回配置的动作资源（自动忽略空条目）。
         /// </summary>
         public IReadOnlyList<ActionBase> Actions => actions;
 
         /// <summary>
-        /// Creates runtime instances of configured actions to avoid shared state across bosses.
+        /// 为配置的动作创建运行时实例，避免 Boss 之间共享状态。
         /// </summary>
         public IReadOnlyList<ActionBase> CreateRuntimeActions()
         {

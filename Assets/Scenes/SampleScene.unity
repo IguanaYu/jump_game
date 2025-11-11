@@ -224,11 +224,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.103486
+      value: 5.81
       objectReference: {fileID: 0}
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.677821
+      value: 1.47
       objectReference: {fileID: 0}
     - target: {fileID: 3381550255312254154, guid: 32a08fcb13e0d9c488f7697fed4146a1, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1288,8 +1288,8 @@ Transform:
   m_GameObject: {fileID: 1550532103}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.21, y: -1.13, z: 0}
-  m_LocalScale: {x: 5.444, y: 1.1319919, z: 1}
+  m_LocalPosition: {x: 8.9888, y: -1.13, z: 0}
+  m_LocalScale: {x: 11.00178, y: 1.1319919, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1410,7 +1410,7 @@ MonoBehaviour:
   playerTarget: {fileID: 1937768506}
   body: {fileID: 1949697790}
   projectileSpawnPoint: {fileID: 0}
-  patrolSpeed: 1.5
+  patrolSpeed: 3
   patrolTurnInterval: 2
   fleeSpeed: 3
   movementResponsiveness: 10

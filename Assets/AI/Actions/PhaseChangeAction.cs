@@ -4,7 +4,7 @@ using UnityEngine;
 namespace AI.Actions
 {
     /// <summary>
-    /// Placeholder for future boss phase change logic.
+    /// 预留给未来 Boss 阶段切换逻辑的占位符。
     /// </summary>
     [CreateAssetMenu(fileName = "PhaseChangeAction", menuName = "AI/Actions/Phase Change")]
     public class PhaseChangeAction : ActionBase
@@ -23,7 +23,7 @@ namespace AI.Actions
 
         public override void Execute(BossAIController controller, Blackboard blackboard, float deltaTime)
         {
-            // Intentionally left blank for future extension.
+            // 有意留空，留待未来扩展。
         }
     }
 }

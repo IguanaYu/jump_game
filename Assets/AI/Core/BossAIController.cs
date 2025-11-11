@@ -7,42 +7,42 @@ using UnityEngine;
 namespace AI.Core
 {
     /// <summary>
-    /// MonoBehaviour that owns a boss blackboard, runs perceptions, evaluates decisions, and executes actions.
+    /// 持有 Boss 黑板、运行感知、评估决策并执行动作的 MonoBehaviour。
     /// </summary>
     [DisallowMultipleComponent]
     public class BossAIController : MonoBehaviour
     {
-        [Header("References")]
-        [Tooltip("Blackboard preset that will be cloned at runtime. Optional – a fresh blackboard will be created if omitted.")]
+        [Header("引用")]
+        [Tooltip("运行时克隆的黑板预设。可选，未指定时会新建黑板。")]
         [SerializeField] private Blackboard blackboardPreset;
-        [Tooltip("Decision profile describing timing and action priority.")]
+        [Tooltip("描述决策节奏和动作优先级的配置。")]
         [SerializeField] private DecisionProfile decisionProfile;
-        [Tooltip("Perception runner responsible for sampling environment data into the blackboard.")]
+        [Tooltip("负责将环境数据采样写入黑板的感知执行器。")]
         [SerializeField] private PerceptionRunner perceptionRunner;
-        [Tooltip("Damageable health component used for HP sampling.")]
+        [Tooltip("用于采样血量的可受伤生命组件。")]
         [SerializeField] private DamageableHealth bossHealth;
-        [Tooltip("Target transform used for range checks and facing logic.")]
+        [Tooltip("用于距离检测和朝向逻辑的目标变换。")]
         [SerializeField] private Transform playerTarget;
-        [Tooltip("Optional rigidbody for movement impulses.")]
+        [Tooltip("用于移动冲量的可选刚体组件。")]
         [SerializeField] private Rigidbody2D body;
-        [Tooltip("Optional projectile spawn transform. Falls back to this transform when null.")]
+        [Tooltip("可选的投射物生成变换，为空时退回到自身变换。")]
         [SerializeField] private Transform projectileSpawnPoint;
 
-        [Header("Movement")]
-        [Tooltip("Speed while patrolling.")]
+        [Header("移动")]
+        [Tooltip("巡逻时的移动速度。")]
         [SerializeField, Min(0f)] private float patrolSpeed = 1.5f;
-        [Tooltip("Time between automatic patrol direction swaps.")]
+        [Tooltip("自动切换巡逻方向的时间间隔。")]
         [SerializeField, Min(0.1f)] private float patrolTurnInterval = 2f;
-        [Tooltip("Speed while fleeing away from the player.")]
+        [Tooltip("远离玩家时的移动速度。")]
         [SerializeField, Min(0f)] private float fleeSpeed = 3f;
-        [Tooltip("Blend factor when applying rigidbody velocity changes.")]
+        [Tooltip("应用刚体速度变化时的融合系数。")]
         [SerializeField, Min(0f)] private float movementResponsiveness = 10f;
 
-        [Header("Debug")]
-        [Tooltip("Current action identifier for inspector debugging.")]
+        [Header("调试")]
+        [Tooltip("用于检视器调试的当前动作标识。")]
         [SerializeField] private BossActionId currentActionId = BossActionId.None;
-        [Tooltip("Current action name for quick inspection.")]
-        [SerializeField] private string currentActionName = "None";
+        [Tooltip("用于快速查看的当前动作名称。")]
+        [SerializeField] private string currentActionName = "无";
 
         private readonly List<ActionBase> runtimeActions = new List<ActionBase>();
         private Blackboard runtimeBlackboard;
@@ -103,7 +103,7 @@ namespace AI.Core
 
             currentAction = null;
             currentActionId = BossActionId.None;
-            currentActionName = "None";
+            currentActionName = "无";
         }
 
         private void Update()
@@ -239,7 +239,7 @@ namespace AI.Core
 
                         currentAction = null;
                         currentActionId = BossActionId.None;
-                        currentActionName = "None";
+                        currentActionName = "无";
                         runtimeBlackboard.Set(BlackboardKeys.CurrentAction, BossActionId.None);
                         return;
                     }
@@ -278,7 +278,7 @@ namespace AI.Core
             {
                 currentAction = null;
                 currentActionId = BossActionId.None;
-                currentActionName = "None";
+                currentActionName = "无";
                 runtimeBlackboard.Set(BlackboardKeys.CurrentAction, BossActionId.None);
                 return;
             }
@@ -298,7 +298,7 @@ namespace AI.Core
             {
                 currentAction = null;
                 currentActionId = BossActionId.None;
-                currentActionName = "None";
+                currentActionName = "无";
                 runtimeBlackboard.Set(BlackboardKeys.CurrentAction, BossActionId.None);
                 return;
             }
@@ -332,7 +332,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Applies patrol behaviour. Called by the patrol action each frame.
+        /// 应用巡逻行为。由巡逻动作在每帧调用。
         /// </summary>
         public void TickPatrol(float deltaTime)
         {
@@ -348,7 +348,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Applies flee behaviour by moving away from the player.
+        /// 通过远离玩家来执行逃离行为。
         /// </summary>
         public void TickFlee(float deltaTime)
         {
@@ -364,7 +364,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Faces towards the player target if available.
+        /// 若有可用目标，则转向玩家。
         /// </summary>
         public void FacePlayer()
         {
@@ -385,7 +385,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Applies movement either via rigidbody or direct transform translation.
+        /// 通过刚体或直接平移应用移动。
         /// </summary>
         public void ApplyMovement(Vector2 direction, float speed, float deltaTime)
         {
@@ -413,7 +413,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Retrieves the configured shoot range for gizmos and debugging.
+        /// 获取用于调试和绘制辅助图的射击距离设置。
         /// </summary>
         public float GetShootRange()
         {
@@ -434,7 +434,7 @@ namespace AI.Core
         }
 
         /// <summary>
-        /// Resets the patrol direction, useful when the boss spawns or phase changes.
+        /// 重置巡逻方向，适用于 Boss 刷新或阶段切换时。
         /// </summary>
         public void ResetPatrolDirection(int direction = 1)
         {
